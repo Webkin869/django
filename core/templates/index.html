@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Your Company — Conversion-focused Web Design & Marketing</title>
+  <meta name="description" content="We build fast, conversion-focused websites, strong brand design and digital marketing to help small businesses grow." />
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Poppins:wght@600;800&display=swap" rel="stylesheet">
+
+  <style>
+  /* ===== Clean, creative, premium styles (inline so it always loads) ===== */
+  :root{
+    --bg-deep: #071129;
+    --muted: #b7c2d6;
+    --text: #eef6ff;
+    --accent-a: #7dd3fc;
+    --accent-b: #8b5cf6;
+    --accent-c: #34d399;
+    --card-radius: 14px;
+    --container: 1150px;
+    --space: 24px;
+    --focus: 0 8px 30px rgba(59,130,246,0.12);
+    --transition: 260ms cubic-bezier(.2,.9,.3,1);
+    --shadow-deep: 0 20px 50px rgba(2,6,23,0.55);
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+    background: linear-gradient(180deg, var(--bg-deep), #041022 110%);
+    color:var(--text);
+    -webkit-font-smoothing:antialiased;
+    line-height:1.5;
+    font-size:16px;
+    -webkit-font-feature-settings: "kern";
+  }
+  .container{max-width:var(--container);margin:0 auto;padding:36px 20px;position:relative}
+  header{position:sticky;top:0;z-index:20;padding:10px 0;background:linear-gradient(180deg, rgba(3,7,18,0.18), transparent);backdrop-filter: blur(6px);border-bottom:1px solid rgba(255,255,255,0.03)}
+  .header-inner{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .brand{font-family:Poppins, Inter, sans-serif;font-weight:800;font-size:18px;color:var(--text)}
+  nav{display:flex;gap:18px}
+  nav a{color:var(--muted);text-decoration:none;font-weight:600;padding:6px 8px;border-radius:8px;transition:all var(--transition)}
+  nav a:hover{color:var(--text);transform:translateY(-3px)}
+  .nav-toggle{display:none}
+  .hero{display:grid;grid-template-columns:1fr;gap:28px;align-items:center;margin-top:10px}
+  @media(min-width:980px){ .hero{grid-template-columns:1fr 480px} }
+  h1{font-family:Poppins, Inter, sans-serif;font-weight:800;font-size:36px;line-height:1.02;margin:0;
+      background: linear-gradient(90deg, var(--accent-c), var(--accent-a), var(--accent-b));
+      -webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:-0.4px;text-wrap:balance}
+  @media(min-width:980px){ h1{font-size:44px} }
+  .lead{margin-top:12px;color:var(--muted);font-size:17px;max-width:72ch;font-weight:500}
+  .ctas{margin-top:18px;display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:12px 18px;border-radius:12px;font-weight:700;text-decoration:none;transition:transform var(--transition),box-shadow var(--transition)}
+  .btn.primary{background:linear-gradient(90deg,var(--accent-a),var(--accent-c));color:#021023;box-shadow:0 12px 40px rgba(3,7,18,0.36)}
+  .btn.primary:hover{transform:translateY(-6px)}
+  .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--text)}
+  .bullets{display:grid;gap:10px;margin-top:18px;list-style:none;padding:0}
+  @media(min-width:520px){ .bullets{grid-template-columns:repeat(2,1fr)} }
+  .bullets li{color:var(--muted);display:flex;gap:10px;align-items:center;font-weight:700}
+  .bullets li::before{content:"";width:12px;height:12px;border-radius:50%;background:linear-gradient(90deg,var(--accent-a),var(--accent-c))}
+  .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:14px;padding:16px;border:1px solid rgba(255,255,255,0.03);box-shadow:0 10px 40px rgba(2,6,23,0.3)}
+  .hero-illustration{width:100%;border-radius:14px;max-height:440px;object-fit:cover;display:block;box-shadow:0 18px 60px rgba(2,6,23,0.45)}
+  .services-section{margin-top:32px}
+  .services-grid{display:grid;gap:18px;margin-top:12px}
+  @media(min-width:520px){ .services-grid{grid-template-columns:repeat(2,1fr)} }
+  @media(min-width:980px){ .services-grid{grid-template-columns:repeat(3,1fr)} }
+  .service{position:relative;padding:20px;border-radius:14px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.03);transition:transform var(--transition);overflow:visible}
+  .service h3{margin:0 0 8px 0;font-size:18px}
+  .service p{margin:0;color:var(--muted);font-weight:500}
+  .service:hover{transform:translateY(-10px);box-shadow:var(--shadow-deep)}
+  .service .accent-dot{position:absolute;right:18px;top:18px;width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg, rgba(139,92,246,0.12), rgba(125,211,199,0.12))}
+  .contact-section{margin-top:34px}
+  .contact-form{margin-top:12px;padding:18px;border-radius:14px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.03)}
+  .contact-form input,.contact-form textarea{width:100%;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.06);background:rgba(3,7,18,0.18);color:var(--text);font-size:15px;outline:none;transition:box-shadow 200ms,transform 200ms}
+  .contact-form input::placeholder,.contact-form textarea::placeholder{color:rgba(230,238,252,0.45)}
+  .contact-form input:focus,.contact-form textarea:focus{box-shadow:var(--focus);transform:translateY(-3px);border-color:rgba(125,211,199,0.22)}
+  .form-row{display:flex;gap:12px;align-items:center}
+  .form-status{font-size:14px;color:var(--muted)}
+  .about-section{display:flex;flex-direction:column;gap:16px;margin-top:34px}
+  @media(min-width:900px){ .about-section{flex-direction:row} }
+  .about-right{min-width:240px;padding:16px}
+  footer{margin-top:36px;padding:22px 0;border-top:1px solid rgba(255,255,255,0.03);color:var(--muted)}
+  .footer-inner{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .small-link{color:var(--accent-b);text-decoration:none;font-weight:700}
+  /* mobile nav */
+  @media(max-width:899px){ nav{display:none} .nav-toggle{display:inline-block} }
+  @media(max-width:520px){ h1{font-size:22px} .container{padding:22px} }
+  @media (prefers-reduced-motion: reduce){ *{transition:none!important;animation:none!important} }
+  </style>
+</head>
+<body>
+  <div class="site-wrap">
+    <div class="container">
+      <header>
+        <div class="header-inner">
+          <div class="brand">Your Company</div>
+          <nav aria-label="Main navigation" class="main-nav">
+            <a href="#services">Services</a>
+            <a href="#contact">Contact</a>
+            <a href="#about">About</a>
+          </nav>
+          <button class="nav-toggle" aria-expanded="false" aria-controls="mobile-menu">Menu</button>
+        </div>
+      </header>
+
+      <main class="hero" role="main">
+        <section class="hero-left">
+          <h1>Conversion-focused websites & marketing that grow your business</h1>
+          <p class="lead">We design fast, mobile-first websites and run pragmatic marketing campaigns focused on one goal — more customers at a lower cost per acquisition.</p>
+
+          <div class="ctas">
+            <a class="btn primary" href="#contact">Get a free consult</a>
+            <a class="btn ghost" href="#services">See services</a>
+          </div>
+
+          <ul class="bullets" aria-hidden="false">
+            <li>Fast-loading, SEO-aware sites</li>
+            <li>Mobile-first, accessible UI</li>
+            <li>Conversion optimization</li>
+            <li>CMS-ready for easy edits</li>
+          </ul>
+
+          <div class="card" style="margin-top:18px">
+            <strong>Trusted by small businesses</strong>
+            <p class="muted" style="margin-top:6px">99% satisfaction • Quick support • Clear reporting</p>
+          </div>
+        </section>
+
+        <aside class="hero-right" aria-hidden="true">
+          <svg class="hero-illustration" viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration">
+            <rect width="100%" height="100%" fill="#071129"/>
+            <g transform="translate(40,20)" fill="none" stroke="#173148" stroke-width="2">
+              <rect x="0" y="0" width="520" height="360" rx="18" fill="#0f2233" stroke="#1f3b53"/>
+              <circle cx="100" cy="120" r="48" fill="#0e2b44" stroke="#123241"/>
+              <rect x="180" y="100" width="300" height="18" rx="9" fill="#0e2740"/>
+              <rect x="180" y="134" width="240" height="14" rx="7" fill="#0e2740"/>
+              <rect x="40" y="220" width="440" height="120" rx="10" fill="#0a1b2a" stroke="#112c3e"/>
+            </g>
+          </svg>
+        </aside>
+      </main>
+
+      <section id="services" class="services-section">
+        <h2 style="color:var(--text);margin:0 0 6px 0">Our Services</h2>
+        <p class="muted">Tailored packages for startups and established small businesses.</p>
+
+        <div class="services-grid" role="list">
+          <article class="service card" role="listitem">
+            <h3>Website development</h3>
+            <p class="muted">Fast, responsive websites built for conversions and search engines. CMS integration available.</p>
+            <div class="accent-dot" aria-hidden="true"></div>
+            <p style="margin-top:12px;"><a class="small-link" href="#contact">Contact us →</a></p>
+          </article>
+
+          <article class="service card" role="listitem">
+            <h3>Brand & UI/UX Design</h3>
+            <p class="muted">Simple, clear, and trustworthy visual identity to improve user trust and CTR.</p>
+            <div class="accent-dot" aria-hidden="true"></div>
+            <p style="margin-top:12px;"><a class="small-link" href="#contact">Contact us →</a></p>
+          </article>
+
+          <article class="service card" role="listitem">
+            <h3>Digital Marketing</h3>
+            <p class="muted">Performance marketing (Google Ads, Social Ads), CRO and analytics setup to lower acquisition cost.</p>
+            <div class="accent-dot" aria-hidden="true"></div>
+            <p style="margin-top:12px;"><a class="small-link" href="#contact">Contact us →</a></p>
+          </article>
+        </div>
+      </section>
+
+      <section id="contact" class="contact-section">
+        <h2 style="margin:0 0 6px 0">Contact & Enquiry</h2>
+        <p class="muted">Fill the form — your message will be sent directly to our email. We reply within 24–48 hours.</p>
+
+        <form id="contactForm" class="contact-form card" method="POST" action="https://formspree.io/f/YOUR_FORMSPREE_ID" novalidate>
+          <input type="text" name="_gotcha" style="display:none">
+          <input id="name" name="name" type="text" required placeholder="Your name">
+          <input id="email" name="email" type="email" required placeholder="name@example.com">
+          <textarea id="message" name="message" rows="5" required placeholder="Tell us about your project"></textarea>
+
+          <div class="form-row" style="margin-top:6px">
+            <button id="submitBtn" class="btn primary" type="submit">Send message</button>
+            <div id="formStatus" class="form-status" aria-live="polite"></div>
+          </div>
+
+          <input type="hidden" name="_subject" value="New enquiry from website">
+          <input type="hidden" name="_replyto" id="replyto">
+        </form>
+      </section>
+
+      <section id="about" class="about-section">
+        <div>
+          <h3 style="margin:0 0 6px 0">About us</h3>
+          <p class="muted">We are a small team focused on delivering measurable results: fast sites, clear design, and transparent marketing that converts.</p>
+        </div>
+        <aside class="card about-right">
+          <strong>Why clients choose us</strong>
+          <ul class="muted" style="margin:8px 0 0 16px;padding:0">
+            <li>Performance-first development</li>
+            <li>Easy content editing (CMS ready)</li>
+            <li>Data-driven marketing</li>
+          </ul>
+        </aside>
+      </section>
+
+      <footer style="margin-top:36px;padding:22px 0;border-top:1px solid rgba(255,255,255,0.03);color:var(--muted)">
+        <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">
+          <div>© <span id="year"></span> Your Company. All rights reserved.</div>
+          <div><a class="small-link" href="/privacy.html">Privacy & terms</a></div>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const navToggle = document.querySelector('.nav-toggle');
+    const nav = document.querySelector('nav');
+    if(navToggle){
+      navToggle.addEventListener('click', () => {
+        const opened = nav.classList.toggle('open');
+        navToggle.setAttribute('aria-expanded', opened);
+      });
+    }
+
+    (function(){
+      const form = document.getElementById('contactForm');
+      const status = document.getElementById('formStatus');
+      const submitBtn = document.getElementById('submitBtn');
+      const replyTo = document.getElementById('replyto');
+      if(!form) return;
+      form.addEventListener('submit', async function(e){
+        e.preventDefault();
+        status.textContent = 'Sending...';
+        submitBtn.disabled = true;
+        const name = form.name.value.trim();
+        const email = form.email.value.trim();
+        const message = form.message.value.trim();
+        replyTo.value = email;
+        if(!name || !email || !message){
+          status.textContent = 'Please complete all fields.';
+          status.className = 'form-status error';
+          submitBtn.disabled = false;
+          return;
+        }
+        const endpoint = form.getAttribute('action');
+        try{
+          const resp = await fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Accept': 'application/json','Content-Type':'application/json' },
+            body: JSON.stringify({ name, email, message, _subject: 'Website enquiry: ' + name, _replyto: email })
+          });
+          if(resp.ok){
+            status.className = 'form-status success';
+            status.textContent = 'Thanks — your message was sent.';
+            form.reset();
+          } else {
+            const data = await resp.json();
+            status.className = 'form-status error';
+            status.textContent = data.error || 'Submission failed. Please try again.';
+          }
+        } catch(err){
+          status.className = 'form-status error';
+          status.textContent = 'Network error. Please try again later.';
+        } finally {
+          submitBtn.disabled = false;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

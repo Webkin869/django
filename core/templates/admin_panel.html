@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Admin Panel — Your Company</title>
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Poppins:wght@600;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#071129;
+  --muted:#b7c2d6;
+  --text:#eef6ff;
+  --accent-a:#7dd3fc;
+  --accent-b:#8b5cf6;
+  --glass: rgba(255,255,255,0.04);
+  --radius:14px;
+  --container:1100px;
+  --shadow:0 18px 50px rgba(2,6,23,0.5);
+  --transition:260ms;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial;
+  background:linear-gradient(135deg,var(--bg),#041022 120%);color:var(--text);
+  -webkit-font-smoothing:antialiased; padding:20px;
+}
+.container{max-width:var(--container);margin:0 auto;}
+
+/* Header */
+.header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0}
+.brand{font-family:Poppins,Inter,sans-serif;font-weight:800;font-size:18px}
+.actions{display:flex;gap:8px;align-items:center}
+
+/* Layout */
+.grid{display:grid;grid-template-columns:1fr 420px;gap:20px}
+@media(max-width:980px){ .grid{grid-template-columns:1fr} }
+
+/* Panels */
+.panel{
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border-radius:var(--radius);padding:16px;border:1px solid rgba(255,255,255,0.03);
+  box-shadow:var(--shadow);
+}
+
+/* Enquiries list */
+.enq-list{display:flex;flex-direction:column;gap:12px;max-height:60vh;overflow:auto;padding-right:6px}
+.enq{
+  display:flex;justify-content:space-between;gap:12px;align-items:flex-start;padding:12px;border-radius:12px;
+  background:linear-gradient(180deg, rgba(0,0,0,0.03), rgba(255,255,255,0.01));
+  border:1px solid rgba(255,255,255,0.02);
+}
+.enq .meta{color:var(--muted);font-size:13px}
+.enq .msg{margin-top:8px;color:var(--muted);white-space:pre-wrap}
+.enq .controls{display:flex;gap:8px;flex-direction:column}
+
+/* Buttons */
+.btn{padding:8px 12px;border-radius:10px;border:0;cursor:pointer;font-weight:700;transition:all var(--transition)}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid rgba(255,255,255,0.04)}
+.btn.primary{background:linear-gradient(90deg,var(--accent-a),var(--accent-b));color:#021023}
+.btn.warn{background:#ffb86b;color:#2b1200}
+.btn.danger{background:#ff6b6b;color:#2b0a0a}
+
+/* Services gallery */
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px;margin-top:12px}
+.thumb{position:relative;border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,0.03)}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* Upload form */
+.upload-row{display:flex;gap:10px;align-items:center;margin-top:10px}
+input[type=file]{color:var(--muted)}
+
+/* small helpers */
+.h3{font-size:18px;margin:0 0 8px 0}
+.muted{color:var(--muted);font-size:13px}
+.center{display:flex;align-items:center;justify-content:center}
+.status{font-size:13px;color:var(--muted);margin-left:8px}
+
+/* search */
+.search-row{display:flex;gap:8px;margin-bottom:12px}
+.search-row input{flex:1;padding:8px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:var(--text)}
+
+/* tiny mobile */
+@media(max-width:520px){
+  .upload-row{flex-direction:column;align-items:stretch}
+}
+</style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="brand">Your Company — Admin</div>
+      <div class="actions">
+        <button id="refreshBtn" class="btn ghost">Refresh</button>
+        <div id="adminUser" class="muted">Admin</div>
+      </div>
+    </header>
+
+    <section class="grid">
+      <!-- Left: enquiries -->
+      <div>
+        <div class="panel">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <h3 class="h3">Enquiries</h3>
+              <div class="muted">Submissions from the contact form</div>
+            </div>
+            <div>
+              <label class="muted">Filter:</label>
+              <select id="filterSelect" style="padding:6px;border-radius:8px;background:transparent;border:1px solid rgba(255,255,255,0.04);color:var(--text)">
+                <option value="all">All</option>
+                <option value="open">Open</option>
+                <option value="resolved">Resolved</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="search-row" style="margin-top:12px">
+            <input id="searchInput" placeholder="Search by name, email or message..." />
+            <button id="clearSearch" class="btn ghost">Clear</button>
+          </div>
+
+          <div id="enqList" class="enq-list" role="list">
+            <!-- dynamic -->
+          </div>
+
+          <div style="margin-top:12px" class="center">
+            <button id="clearAll" class="btn warn">Clear all resolved</button>
+            <div id="leftStatus" class="status"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: services gallery + upload -->
+      <aside>
+        <div class="panel">
+          <h3 class="h3">Services — Images</h3>
+          <div class="muted">Add images used on the public "Web Services" section.</div>
+
+          <div class="upload-row">
+            <input id="imageFile" type="file" accept="image/*" />
+            <input id="imgLabel" type="text" placeholder="Image label (e.g. Web design hero)" style="padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:var(--text);flex:1" />
+            <button id="uploadBtn" class="btn primary">Upload</button>
+          </div>
+          <div id="uploadStatus" class="status" style="margin-top:8px"></div>
+
+          <div id="gallery" class="gallery" style="margin-top:14px">
+            <!-- thumbnails -->
+          </div>
+        </div>
+
+        <div class="panel" style="margin-top:14px">
+          <h3 class="h3">Quick actions</h3>
+          <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px">
+            <button id="downloadCsv" class="btn ghost">Download enquiries (.csv)</button>
+            <button id="logoutBtn" class="btn danger">Logout (demo)</button>
+          </div>
+        </div>
+      </aside>
+    </section>
+  </div>
+
+<script>
+// Admin frontend logic (vanilla JS)
+// NOTE: For demo purposes this client uses simple fetches to /api/* endpoints.
+// Secure your admin in production (use real auth).
+
+const enqListEl = document.getElementById('enqList');
+const galleryEl = document.getElementById('gallery');
+const uploadBtn = document.getElementById('uploadBtn');
+const imageFile = document.getElementById('imageFile');
+const imgLabel = document.getElementById('imgLabel');
+const refreshBtn = document.getElementById('refreshBtn');
+const filterSelect = document.getElementById('filterSelect');
+const searchInput = document.getElementById('searchInput');
+const clearSearch = document.getElementById('clearSearch');
+const leftStatus = document.getElementById('leftStatus');
+const uploadStatus = document.getElementById('uploadStatus');
+const downloadCsv = document.getElementById('downloadCsv');
+
+let enquiries = [];
+let services = [];
+
+async function fetchEnquiries(){
+  leftStatus.textContent = 'Loading...';
+  try{
+    const res = await fetch('/api/enquiries');
+    if(!res.ok) throw new Error('Failed to load');
+    enquiries = await res.json();
+    renderEnquiries();
+    leftStatus.textContent = '';
+  }catch(e){
+    leftStatus.textContent = 'Error loading enquiries';
+  }
+}
+
+function renderEnquiries(){
+  const filter = filterSelect.value;
+  const q = searchInput.value.trim().toLowerCase();
+  enqListEl.innerHTML = '';
+  const list = enquiries.filter(e=>{
+    if(filter==='open' && e.resolved) return false;
+    if(filter==='resolved' && !e.resolved) return false;
+    if(q){
+      return (e.name||'').toLowerCase().includes(q) ||
+             (e.email||'').toLowerCase().includes(q) ||
+             (e.message||'').toLowerCase().includes(q);
+    }
+    return true;
+  });
+  if(list.length===0){
+    enqListEl.innerHTML = '<div class="muted">No enquiries found.</div>';
+    return;
+  }
+  list.forEach(en=>{
+    const div = document.createElement('div');
+    div.className = 'enq';
+    div.innerHTML = `
+      <div style="flex:1">
+        <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;">
+          <div><strong>${escapeHtml(en.name||'Anonymous')}</strong> <span class="meta">• ${escapeHtml(en.email||'')}</span></div>
+          <div class="meta">${new Date(en.created_at).toLocaleString()}</div>
+        </div>
+        <div class="msg">${escapeHtml(en.message||'')}</div>
+        <div style="margin-top:8px" class="meta">Status: ${en.resolved ? '<strong style="color:#8fd5a6">Resolved</strong>' : '<strong style="color:#ffd37a">Open</strong>'}</div>
+      </div>
+      <div class="controls">
+        ${en.resolved ? `<button class="btn ghost" data-id="${en.id}" data-action="reopen">Reopen</button>` : `<button class="btn primary" data-id="${en.id}" data-action="resolve">Mark resolved</button>`}
+        <button class="btn danger" data-id="${en.id}" data-action="delete">Delete</button>
+      </div>
+    `;
+    enqListEl.appendChild(div);
+  });
+}
+
+// helpers
+function escapeHtml(s){ if(!s) return ''; return s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'); }
+
+// event delegation for enq controls
+enqListEl.addEventListener('click', async (e)=>{
+  const btn = e.target.closest('button');
+  if(!btn) return;
+  const action = btn.dataset.action;
+  const id = btn.dataset.id;
+  if(action==='resolve'){
+    await fetch(`/api/enquiries/${id}/resolve`, {method:'POST'});
+    await fetchEnquiries();
+  } else if(action==='reopen'){
+    await fetch(`/api/enquiries/${id}/resolve`, {method:'POST', body: JSON.stringify({ reopen: true }), headers: {'Content-Type':'application/json'}});
+    await fetchEnquiries();
+  } else if(action==='delete'){
+    if(!confirm('Delete this enquiry?')) return;
+    await fetch(`/api/enquiries/${id}`, {method:'DELETE'});
+    await fetchEnquiries();
+  }
+});
+
+// upload image
+uploadBtn.addEventListener('click', async ()=>{
+  uploadStatus.textContent = '';
+  const file = imageFile.files[0];
+  const label = imgLabel.value.trim();
+  if(!file){ uploadStatus.textContent = 'Select an image first.'; return; }
+  const fd = new FormData();
+  fd.append('image', file);
+  fd.append('label', label);
+  uploadStatus.textContent = 'Uploading...';
+  try{
+    const res = await fetch('/api/services', { method:'POST', body: fd });
+    if(!res.ok) throw new Error('Upload failed');
+    const data = await res.json();
+    uploadStatus.textContent = 'Uploaded.';
+    imageFile.value = '';
+    imgLabel.value = '';
+    await fetchServices();
+  }catch(err){
+    uploadStatus.textContent = 'Upload error';
+  }
+});
+
+async function fetchServices(){
+  try{
+    const res = await fetch('/api/services');
+    services = await res.json();
+    renderGallery();
+  }catch(e){
+  }
+}
+
+function renderGallery(){
+  galleryEl.innerHTML = '';
+  if(services.length===0){ galleryEl.innerHTML = '<div class="muted">No images yet.</div>'; return; }
+  services.forEach(s=>{
+    const d = document.createElement('div');
+    d.className = 'thumb';
+    d.innerHTML = `<img src="${s.url}" alt="${escapeHtml(s.label||'service image')}" /><div style="position:absolute;left:8px;bottom:8px;background:rgba(0,0,0,0.4);padding:6px;border-radius:8px;font-size:12px">${escapeHtml(s.label||'')}</div>`;
+    galleryEl.appendChild(d);
+  });
+}
+
+document.getElementById('clearAll').addEventListener('click', async ()=>{
+  if(!confirm('Clear ALL resolved enquiries?')) return;
+  await fetch('/api/enquiries/clear-resolved', {method:'POST'});
+  await fetchEnquiries();
+});
+
+downloadCsv.addEventListener('click', async ()=>{
+  const res = await fetch('/api/enquiries/csv');
+  if(!res.ok){ alert('Failed to download'); return; }
+  const blob = await res.blob();
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = 'enquiries.csv'; document.body.appendChild(a); a.click(); a.remove();
+});
+
+refreshBtn.addEventListener('click', ()=>{ fetchEnquiries(); fetchServices(); });
+filterSelect.addEventListener('change', renderEnquiries);
+searchInput.addEventListener('input', renderEnquiries);
+clearSearch.addEventListener('click', ()=>{ searchInput.value=''; renderEnquiries(); });
+
+document.getElementById('logoutBtn').addEventListener('click', ()=>{ alert('Demo logout — implement real auth on server.'); });
+
+fetchEnquiries();
+fetchServices();
+</script>
+</body>
+</html>
